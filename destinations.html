@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations | Pathway Global</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700&family=Outfit:wght@300;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        path: {
+                            teal: '#0d9488',
+                            orange: '#f97316',
+                            dark: '#0f172a',
+                            light: '#f0f9ff',
+                            gray: '#64748b'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"DM Sans"', 'sans-serif'],
+                        head: ['"Outfit"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'float': '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .country-tab.active { background-color: #0d9488; color: white; border-color: #0d9488; }
+        .country-content { display: none; animation: fadeIn 0.5s; }
+        .country-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .map-dot:hover + .map-tooltip { display: block; }
+    </style>
+</head>
+<body class="font-sans text-path-dark bg-white antialiased">
+
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 text-2xl font-head font-bold tracking-tight">
+                <i class="fa-solid fa-paper-plane text-path-teal"></i>
+                <span>PATHWAY<span class="text-path-orange">.</span></span>
+            </a>
+            <ul class="hidden lg:flex items-center gap-8 text-sm font-bold text-gray-600">
+                <li><a href="index.html" class="hover:text-path-teal transition">Home</a></li>
+                <li><a href="destinations.html" class="text-path-teal border-b-2 border-path-teal pb-1">Destinations</a></li>
+                <li><a href="universities.html" class="hover:text-path-teal transition">Universities</a></li>
+                <li><a href="services.html" class="hover:text-path-teal transition">Services</a></li>
+                <li><a href="events.html" class="hover:text-path-teal transition">Events</a></li>
+                <li><a href="stories.html" class="hover:text-path-teal transition">Stories</a></li>
+            </ul>
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="hidden md:inline-flex items-center justify-center px-6 py-2.5 bg-path-orange text-white text-sm font-bold rounded-full hover:bg-orange-600 transition shadow-lg shadow-orange-100">
+                    Free Assessment
+                </a>
+                <button class="lg:hidden text-2xl text-path-teal"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-path-dark text-white py-20 px-6 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto text-center relative z-10">
+            <span class="bg-white/10 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest border border-white/20 mb-6 inline-block">Global Reach</span>
+            <h1 class="text-4xl md:text-6xl font-head font-extrabold mb-6">Where Will You Go?</h1>
+            <p class="text-gray-300 text-lg mb-12 max-w-2xl mx-auto">Explore top study destinations. Compare tuition fees, living costs, and post-study work opportunities.</p>
+            
+            <div class="relative w-full max-w-4xl mx-auto h-[300px] md:h-[400px] bg-white/5 rounded-3xl border border-white/10 hidden md:block" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg'); background-size: cover; background-position: center; opacity: 0.8;">
+                
+                <div class="absolute top-[25%] left-[48%] group">
+                    <div class="w-4 h-4 bg-path-orange rounded-full animate-ping absolute"></div>
+                    <div class="w-4 h-4 bg-path-orange rounded-full relative cursor-pointer map-dot"></div>
+                    <div class="map-tooltip hidden absolute bottom-6 left-1/2 -translate-x-1/2 bg-white text-path-dark p-3 rounded-lg shadow-xl w-40 text-left z-20">
+                        <p class="font-bold text-sm">United Kingdom</p>
+                        <p class="text-xs text-gray-500">100+ Universities</p>
+                    </div>
+                </div>
+
+                <div class="absolute top-[30%] left-[20%] group">
+                    <div class="w-4 h-4 bg-path-teal rounded-full animate-ping absolute"></div>
+                    <div class="w-4 h-4 bg-path-teal rounded-full relative cursor-pointer map-dot"></div>
+                    <div class="map-tooltip hidden absolute bottom-6 left-1/2 -translate-x-1/2 bg-white text-path-dark p-3 rounded-lg shadow-xl w-40 text-left z-20">
+                        <p class="font-bold text-sm">USA</p>
+                        <p class="text-xs text-gray-500">Scholarship Hub</p>
+                    </div>
+                </div>
+
+                <div class="absolute top-[20%] left-[22%] group">
+                    <div class="w-4 h-4 bg-path-teal rounded-full animate-ping absolute"></div>
+                    <div class="w-4 h-4 bg-path-teal rounded-full relative cursor-pointer map-dot"></div>
+                    <div class="map-tooltip hidden absolute bottom-6 left-1/2 -translate-x-1/2 bg-white text-path-dark p-3 rounded-lg shadow-xl w-40 text-left z-20">
+                        <p class="font-bold text-sm">Canada</p>
+                        <p class="text-xs text-gray-500">PR Pathway</p>
+                    </div>
+                </div>
+
+                <div class="absolute top-[70%] left-[85%] group">
+                    <div class="w-4 h-4 bg-path-teal rounded-full animate-ping absolute"></div>
+                    <div class="w-4 h-4 bg-path-teal rounded-full relative cursor-pointer map-dot"></div>
+                    <div class="map-tooltip hidden absolute bottom-6 left-1/2 -translate-x-1/2 bg-white text-path-dark p-3 rounded-lg shadow-xl w-40 text-left z-20">
+                        <p class="font-bold text-sm">Australia</p>
+                        <p class="text-xs text-gray-500">Work Rights</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-12 bg-white sticky top-20 z-40 border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 overflow-x-auto">
+            <div class="flex md:justify-center gap-4 min-w-max">
+                <button onclick="switchTab('uk')" id="btn-uk" class="country-tab active px-8 py-3 rounded-full border border-gray-200 font-bold text-sm hover:border-path-teal hover:text-path-teal transition flex items-center gap-2">
+                    <img src="https://flagcdn.com/w40/gb.png" class="w-5 h-3 rounded-sm shadow-sm"> United Kingdom
+                </button>
+                <button onclick="switchTab('usa')" id="btn-usa" class="country-tab px-8 py-3 rounded-full border border-gray-200 font-bold text-sm hover:border-path-teal hover:text-path-teal transition flex items-center gap-2">
+                    <img src="https://flagcdn.com/w40/us.png" class="w-5 h-3 rounded-sm shadow-sm"> USA
+                </button>
+                <button onclick="switchTab('canada')" id="btn-canada" class="country-tab px-8 py-3 rounded-full border border-gray-200 font-bold text-sm hover:border-path-teal hover:text-path-teal transition flex items-center gap-2">
+                    <img src="https://flagcdn.com/w40/ca.png" class="w-5 h-3 rounded-sm shadow-sm"> Canada
+                </button>
+                <button onclick="switchTab('aus')" id="btn-aus" class="country-tab px-8 py-3 rounded-full border border-gray-200 font-bold text-sm hover:border-path-teal hover:text-path-teal transition flex items-center gap-2">
+                    <img src="https://flagcdn.com/w40/au.png" class="w-5 h-3 rounded-sm shadow-sm"> Australia
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-path-light min-h-[600px]">
+        <div class="max-w-7xl mx-auto">
+            
+            <div id="content-uk" class="country-content active">
+                <div class="grid lg:grid-cols-2 gap-16 items-start">
+                    <div>
+                        <h2 class="text-4xl font-head font-bold text-path-dark mb-6">Study in the UK 🇬🇧</h2>
+                        <p class="text-gray-600 mb-8 text-lg leading-relaxed">
+                            Home to the world's oldest and most prestigious universities. The UK offers a 1-year Master's degree, saving you time and money compared to other destinations.
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="bg-white p-6 rounded-2xl shadow-sm flex gap-4 items-start">
+                                <div class="w-12 h-12 bg-teal-50 text-path-teal rounded-full flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-clock"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-lg">Post-Study Work (PSW)</h4>
+                                    <p class="text-sm text-gray-500">2 years Graduate Route visa after completing your degree. Allows you to work in any sector.</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl shadow-sm flex gap-4 items-start">
+                                <div class="w-12 h-12 bg-orange-50 text-path-orange rounded-full flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-language"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-lg">IELTS Waiver</h4>
+                                    <p class="text-sm text-gray-500">Many universities accept MOI (Medium of Instruction) or Class XII English marks (70%+).</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl shadow-sm flex gap-4 items-start">
+                                <div class="w-12 h-12 bg-teal-50 text-path-teal rounded-full flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-users"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-lg">Dependent Visa</h4>
+                                    <p class="text-sm text-gray-500">Available for PhD and Research students only (as per latest 2025 rules).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-8">
+                        <img src="https://images.unsplash.com/photo-1520986606214-8b456906c813?q=80&w=800" class="rounded-3xl shadow-float rotate-2 hover:rotate-0 transition duration-500 border-4 border-white">
+                        
+                        <div class="bg-white p-8 rounded-3xl shadow-lg border border-gray-100">
+                            <h4 class="font-bold text-xl mb-4 border-b pb-2">Quick Facts</h4>
+                            <ul class="space-y-3 text-sm text-gray-600">
+                                <li class="flex justify-between"><span>Intakes:</span> <span class="font-bold text-path-dark">Sep, Jan, May</span></li>
+                                <li class="flex justify-between"><span>Avg. Tuition:</span> <span class="font-bold text-path-dark">£13,000 - £18,000 / yr</span></li>
+                                <li class="flex justify-between"><span>Living Cost:</span> <span class="font-bold text-path-dark">£1,334 (London) / £1,023 (Outside)</span></li>
+                                <li class="flex justify-between"><span>Part-time Work:</span> <span class="font-bold text-path-dark">20 hrs/week</span></li>
+                            </ul>
+                            <a href="universities.html" class="block w-full text-center bg-path-dark text-white font-bold py-3 rounded-xl mt-6 hover:bg-black transition">View UK Universities</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-usa" class="country-content">
+                <div class="grid lg:grid-cols-2 gap-16 items-start">
+                    <div>
+                        <h2 class="text-4xl font-head font-bold text-path-dark mb-6">Study in USA 🇺🇸</h2>
+                        <p class="text-gray-600 mb-8 text-lg leading-relaxed">
+                            The land of opportunity. Offers the widest range of courses and massive scholarship opportunities for meritorious students.
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="bg-white p-6 rounded-2xl shadow-sm flex gap-4 items-start">
+                                <div class="w-12 h-12 bg-teal-50 text-path-teal rounded-full flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-microchip"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-lg">STEM OPT</h4>
+                                    <p class="text-sm text-gray-500">Science, Tech, Engineering & Math students get up to 3 years of work permit (OPT) after graduation.</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl shadow-sm flex gap-4 items-start">
+                                <div class="w-12 h-12 bg-orange-50 text-path-orange rounded-full flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-sack-dollar"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-lg">Scholarships</h4>
+                                    <p class="text-sm text-gray-500">Up to 100% tuition waiver available based on SAT/GRE scores and profile.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-8">
+                        <img src="https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800" class="rounded-3xl shadow-float rotate-2 hover:rotate-0 transition duration-500 border-4 border-white">
+                        
+                        <div class="bg-white p-8 rounded-3xl shadow-lg border border-gray-100">
+                            <h4 class="font-bold text-xl mb-4 border-b pb-2">Quick Facts</h4>
+                            <ul class="space-y-3 text-sm text-gray-600">
+                                <li class="flex justify-between"><span>Intakes:</span> <span class="font-bold text-path-dark">Fall (Aug), Spring (Jan)</span></li>
+                                <li class="flex justify-between"><span>Avg. Tuition:</span> <span class="font-bold text-path-dark">$20,000 - $40,000 / yr</span></li>
+                                <li class="flex justify-between"><span>Visa Type:</span> <span class="font-bold text-path-dark">F1 Student Visa</span></li>
+                                <li class="flex justify-between"><span>Part-time Work:</span> <span class="font-bold text-path-dark">On-campus only (20 hrs)</span></li>
+                            </ul>
+                            <a href="universities.html" class="block w-full text-center bg-path-dark text-white font-bold py-3 rounded-xl mt-6 hover:bg-black transition">View USA Universities</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-canada" class="country-content">
+                <div class="grid lg:grid-cols-2 gap-16 items-start">
+                    <div>
+                        <h2 class="text-4xl font-head font-bold text-path-dark mb-6">Study in Canada 🇨🇦</h2>
+                        <p class="text-gray-600 mb-8 text-lg leading-relaxed">
+                            Known for its welcoming immigration policies. Studying in Canada is the most reliable pathway to Permanent Residency (PR).
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="bg-white p-6 rounded-2xl shadow-sm flex gap-4 items-start">
+                                <div class="w-12 h-12 bg-teal-50 text-path-teal rounded-full flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-id-card"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-lg">PGWP & PR</h4>
+                                    <p class="text-sm text-gray-500">Up to 3 years Post-Graduation Work Permit. Extra CRS points for Canadian education.</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl shadow-sm flex gap-4 items-start">
+                                <div class="w-12 h-12 bg-orange-50 text-path-orange rounded-full flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-lg">Quality of Life</h4>
+                                    <p class="text-sm text-gray-500">Consistently ranked as one of the safest and best places to live globally.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-8">
+                        <img src="https://images.unsplash.com/photo-1503614472-8c93d56e92ce?q=80&w=800" class="rounded-3xl shadow-float rotate-2 hover:rotate-0 transition duration-500 border-4 border-white">
+                        
+                        <div class="bg-white p-8 rounded-3xl shadow-lg border border-gray-100">
+                            <h4 class="font-bold text-xl mb-4 border-b pb-2">Quick Facts</h4>
+                            <ul class="space-y-3 text-sm text-gray-600">
+                                <li class="flex justify-between"><span>Intakes:</span> <span class="font-bold text-path-dark">Sep, Jan, May</span></li>
+                                <li class="flex justify-between"><span>Avg. Tuition:</span> <span class="font-bold text-path-dark">CAD 15,000 - 25,000 / yr</span></li>
+                                <li class="flex justify-between"><span>Living Cost:</span> <span class="font-bold text-path-dark">CAD 10,000 / yr (GIC)</span></li>
+                                <li class="flex justify-between"><span>Part-time Work:</span> <span class="font-bold text-path-dark">20 hrs/week</span></li>
+                            </ul>
+                            <a href="universities.html" class="block w-full text-center bg-path-dark text-white font-bold py-3 rounded-xl mt-6 hover:bg-black transition">View Canadian Colleges</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-aus" class="country-content">
+                <div class="grid lg:grid-cols-2 gap-16 items-start">
+                    <div>
+                        <h2 class="text-4xl font-head font-bold text-path-dark mb-6">Study in Australia 🇦🇺</h2>
+                        <p class="text-gray-600 mb-8 text-lg leading-relaxed">
+                            A favorite for its laid-back lifestyle and strong economy. Regional universities offer extended work rights and PR pathways.
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="bg-white p-6 rounded-2xl shadow-sm flex gap-4 items-start">
+                                <div class="w-12 h-12 bg-teal-50 text-path-teal rounded-full flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-map-location-dot"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-lg">Regional Benefits</h4>
+                                    <p class="text-sm text-gray-500">Study in areas like Perth, Adelaide, or Gold Coast for extra years on your PSW visa.</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl shadow-sm flex gap-4 items-start">
+                                <div class="w-12 h-12 bg-orange-50 text-path-orange rounded-full flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-sun"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-lg">High Wages</h4>
+                                    <p class="text-sm text-gray-500">Highest minimum wage in the world for student part-time jobs.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-8">
+                        <img src="https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?q=80&w=800" class="rounded-3xl shadow-float rotate-2 hover:rotate-0 transition duration-500 border-4 border-white">
+                        
+                        <div class="bg-white p-8 rounded-3xl shadow-lg border border-gray-100">
+                            <h4 class="font-bold text-xl mb-4 border-b pb-2">Quick Facts</h4>
+                            <ul class="space-y-3 text-sm text-gray-600">
+                                <li class="flex justify-between"><span>Intakes:</span> <span class="font-bold text-path-dark">Feb, July, Nov</span></li>
+                                <li class="flex justify-between"><span>Avg. Tuition:</span> <span class="font-bold text-path-dark">AUD 25,000 - 35,000 / yr</span></li>
+                                <li class="flex justify-between"><span>Visa Subclass:</span> <span class="font-bold text-path-dark">500</span></li>
+                                <li class="flex justify-between"><span>Part-time Work:</span> <span class="font-bold text-path-dark">48 hrs / fortnight</span></li>
+                            </ul>
+                            <a href="universities.html" class="block w-full text-center bg-path-dark text-white font-bold py-3 rounded-xl mt-6 hover:bg-black transition">View Aus Universities</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-head font-bold text-center mb-12">Cost Comparison (Approx. in BDT)</h2>
+            <div class="overflow-x-auto rounded-2xl border border-gray-200 shadow-sm">
+                <table class="w-full text-left bg-white text-sm">
+                    <thead class="bg-path-dark text-white">
+                        <tr>
+                            <th class="p-4 font-bold">Country</th>
+                            <th class="p-4 font-bold">Tuition (Yearly)</th>
+                            <th class="p-4 font-bold">Living (Yearly)</th>
+                            <th class="p-4 font-bold">Proof of Funds</th>
+                            <th class="p-4 font-bold">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        <tr class="hover:bg-gray-50 transition">
+                            <td class="p-4 font-bold flex items-center gap-2"><img src="https://flagcdn.com/w20/gb.png"> UK</td>
+                            <td class="p-4">15 - 25 Lakh</td>
+                            <td class="p-4">12 - 15 Lakh</td>
+                            <td class="p-4">28 days maturity</td>
+                            <td class="p-4"><a href="contact.html" class="text-path-teal font-bold hover:underline">Apply</a></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition">
+                            <td class="p-4 font-bold flex items-center gap-2"><img src="https://flagcdn.com/w20/us.png"> USA</td>
+                            <td class="p-4">20 - 40 Lakh</td>
+                            <td class="p-4">10 - 15 Lakh</td>
+                            <td class="p-4">1 day statement</td>
+                            <td class="p-4"><a href="contact.html" class="text-path-teal font-bold hover:underline">Apply</a></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition">
+                            <td class="p-4 font-bold flex items-center gap-2"><img src="https://flagcdn.com/w20/ca.png"> Canada</td>
+                            <td class="p-4">12 - 25 Lakh</td>
+                            <td class="p-4">10 Lakh (GIC)</td>
+                            <td class="p-4">4 months statement</td>
+                            <td class="p-4"><a href="contact.html" class="text-path-teal font-bold hover:underline">Apply</a></td>
+                        </tr>
+                        <tr class="hover:bg-gray-50 transition">
+                            <td class="p-4 font-bold flex items-center gap-2"><img src="https://flagcdn.com/w20/au.png"> Australia</td>
+                            <td class="p-4">20 - 35 Lakh</td>
+                            <td class="p-4">20 - 25 Lakh</td>
+                            <td class="p-4">3 months old funds</td>
+                            <td class="p-4"><a href="contact.html" class="text-path-teal font-bold hover:underline">Apply</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-xs text-center text-gray-400 mt-4">* Costs are estimates and vary by university and location.</p>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-path-light text-center">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-head font-bold mb-12">Life Abroad 📸</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="h-64 rounded-2xl overflow-hidden shadow-sm relative group">
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute bottom-4 left-4 text-white font-bold text-sm bg-black/50 px-2 py-1 rounded">Graduation</div>
+                </div>
+                <div class="h-64 rounded-2xl overflow-hidden shadow-sm relative group md:mt-12">
+                    <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute bottom-4 left-4 text-white font-bold text-sm bg-black/50 px-2 py-1 rounded">Campus Life</div>
+                </div>
+                <div class="h-64 rounded-2xl overflow-hidden shadow-sm relative group">
+                    <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute bottom-4 left-4 text-white font-bold text-sm bg-black/50 px-2 py-1 rounded">Exploring</div>
+                </div>
+                <div class="h-64 rounded-2xl overflow-hidden shadow-sm relative group md:mt-12">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute bottom-4 left-4 text-white font-bold text-sm bg-black/50 px-2 py-1 rounded">Part-time Job</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-3xl mx-auto space-y-4">
+            <h2 class="text-3xl font-head font-bold text-center mb-12">Common Questions</h2>
+            <details class="group bg-white p-6 rounded-2xl border border-gray-100 cursor-pointer open:border-path-teal open:shadow-md transition">
+                <summary class="flex justify-between items-center font-bold text-path-dark">
+                    Can I apply without IELTS?
+                    <i class="fa-solid fa-chevron-down text-sm text-gray-400 group-open:rotate-180 transition"></i>
+                </summary>
+                <p class="text-sm text-gray-600 mt-4 leading-relaxed">Yes, for the UK and USA. If you have good marks in English in HSC/A-Levels, or if your Medium of Instruction (MOI) was English, many universities waive IELTS.</p>
+            </details>
+            <details class="group bg-white p-6 rounded-2xl border border-gray-100 cursor-pointer open:border-path-teal open:shadow-md transition">
+                <summary class="flex justify-between items-center font-bold text-path-dark">
+                    How much gap is accepted?
+                    <i class="fa-solid fa-chevron-down text-sm text-gray-400 group-open:rotate-180 transition"></i>
+                </summary>
+                <p class="text-sm text-gray-600 mt-4 leading-relaxed">UK accepts up to 5-8 years gap for Masters. USA is also flexible if you have work experience. Canada and Australia prefer recent graduates.</p>
+            </details>
+            <details class="group bg-white p-6 rounded-2xl border border-gray-100 cursor-pointer open:border-path-teal open:shadow-md transition">
+                <summary class="flex justify-between items-center font-bold text-path-dark">
+                    Does Pathway Global charge a file opening fee?
+                    <i class="fa-solid fa-chevron-down text-sm text-gray-400 group-open:rotate-180 transition"></i>
+                </summary>
+                <p class="text-sm text-gray-600 mt-4 leading-relaxed">No. We do not charge any file opening fee. You only pay university application fees (if applicable) and visa fees directly to the embassy.</p>
+            </details>
+        </div>
+    </section>
+
+    <footer class="bg-path-dark text-white pt-20 pb-10 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="flex items-center gap-2 text-2xl font-head font-bold tracking-tight mb-6">
+                    <i class="fa-solid fa-paper-plane text-path-teal"></i>
+                    <span>PATHWAY<span class="text-path-orange">.</span></span>
+                </a>
+                <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                    Your trusted partner for international education. We make studying abroad simple, transparent, and successful.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-head font-bold text-lg mb-6">Destinations</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-path-teal transition">Study in UK</a></li>
+                    <li><a href="#" class="hover:text-path-teal transition">Study in USA</a></li>
+                    <li><a href="#" class="hover:text-path-teal transition">Study in Canada</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-head font-bold text-lg mb-6">Quick Links</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="about.html" class="hover:text-path-teal transition">About Us</a></li>
+                    <li><a href="services.html" class="hover:text-path-teal transition">Our Services</a></li>
+                    <li><a href="contact.html" class="hover:text-path-teal transition">Contact Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-head font-bold text-lg mb-6">Offices</h4>
+                <ul class="space-y-4 text-sm text-gray-400">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot mt-1 text-path-teal"></i>
+                        <span>House 55, Road 4A,<br>Dhanmondi, Dhaka</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-phone mt-1 text-path-teal"></i>
+                        <span>+880 1700 555 555</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 pt-8 text-center text-xs text-gray-500 uppercase tracking-widest">
+            <p>&copy; 2026 Pathway Global. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function switchTab(countryId) {
+            // Remove active from all tabs and contents
+            document.querySelectorAll('.country-tab').forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.add('bg-white', 'text-gray-700', 'border-gray-200');
+            });
+            document.querySelectorAll('.country-content').forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Add active to clicked tab and content
+            const btn = document.getElementById('btn-' + countryId);
+            btn.classList.add('active');
+            btn.classList.remove('bg-white', 'text-gray-700', 'border-gray-200');
+            
+            document.getElementById('content-' + countryId).classList.add('active');
+        }
+    </script>
+</body>
+</html>

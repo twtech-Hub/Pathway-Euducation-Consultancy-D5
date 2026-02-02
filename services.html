@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | Pathway Global</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700&family=Outfit:wght@300;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        path: {
+                            teal: '#0d9488',
+                            orange: '#f97316',
+                            dark: '#0f172a',
+                            light: '#f0f9ff',
+                            gray: '#64748b'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"DM Sans"', 'sans-serif'],
+                        head: ['"Outfit"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'float': '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Progress Bar */
+        #scroll-progress { width: 0%; height: 4px; background: #f97316; position: fixed; top: 0; left: 0; z-index: 100; transition: width 0.1s; }
+        
+        /* Pricing Switch */
+        .switch-btn.active { background-color: #0f172a; color: white; }
+    </style>
+</head>
+<body class="font-sans text-path-dark bg-white antialiased">
+
+    <div id="scroll-progress"></div>
+
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 text-2xl font-head font-bold tracking-tight">
+                <i class="fa-solid fa-paper-plane text-path-teal"></i>
+                <span>PATHWAY<span class="text-path-orange">.</span></span>
+            </a>
+            <ul class="hidden lg:flex items-center gap-8 text-sm font-bold text-gray-600">
+                <li><a href="index.html" class="hover:text-path-teal transition">Home</a></li>
+                <li><a href="destinations.html" class="hover:text-path-teal transition">Destinations</a></li>
+                <li><a href="universities.html" class="hover:text-path-teal transition">Universities</a></li>
+                <li><a href="services.html" class="text-path-teal border-b-2 border-path-teal pb-1">Services</a></li>
+                <li><a href="events.html" class="hover:text-path-teal transition">Events</a></li>
+            </ul>
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="hidden md:inline-flex items-center justify-center px-6 py-2.5 bg-path-orange text-white text-sm font-bold rounded-full hover:bg-orange-600 transition shadow-lg shadow-orange-100">
+                    Free Assessment
+                </a>
+                <button class="lg:hidden text-2xl text-path-teal"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative py-24 px-6 bg-path-light overflow-hidden">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center relative z-10">
+            <div>
+                <span class="text-path-teal font-bold uppercase tracking-widest text-xs">End-to-End Solutions</span>
+                <h1 class="text-4xl md:text-6xl font-head font-extrabold mt-2 mb-6">We Handle the <br> Paperwork.</h1>
+                <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+                    From your first counseling session to landing at Heathrow or Pearson Airport. We provide a 360° support system so you can focus on your grades.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <div class="flex items-center gap-2 bg-white px-4 py-2 rounded-lg shadow-sm border border-gray-100">
+                        <i class="fa-solid fa-check-circle text-path-orange"></i> <span class="text-sm font-bold">No Service Charge</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white px-4 py-2 rounded-lg shadow-sm border border-gray-100">
+                        <i class="fa-solid fa-check-circle text-path-orange"></i> <span class="text-sm font-bold">98% Visa Success</span>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=800" class="rounded-3xl shadow-float rotate-2 hover:rotate-0 transition duration-500 border-8 border-white relative z-10">
+                <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-path-teal rounded-full blur-3xl opacity-30"></div>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-head font-bold">Our Core Services</h2>
+                <p class="text-gray-500 mt-2">Click to expand details</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <div class="group bg-white border border-gray-100 rounded-3xl p-8 hover:shadow-float hover:border-path-teal transition relative overflow-hidden">
+                    <div class="w-16 h-16 bg-teal-50 text-path-teal rounded-2xl flex items-center justify-center text-3xl mb-6">
+                        <i class="fa-solid fa-university"></i>
+                    </div>
+                    <h3 class="text-2xl font-head font-bold text-path-dark mb-4">University Admission</h3>
+                    <p class="text-gray-600 text-sm mb-6">We help you choose the right course and university based on your budget and CGPA.</p>
+                    
+                    <details class="group/detail">
+                        <summary class="cursor-pointer font-bold text-path-teal text-sm flex items-center gap-2 list-none">
+                            View Scope <i class="fa-solid fa-chevron-down transition group-open/detail:rotate-180"></i>
+                        </summary>
+                        <ul class="mt-4 space-y-2 text-sm text-gray-500 list-disc list-inside">
+                            <li>Profile Evaluation</li>
+                            <li>University Shortlisting</li>
+                            <li>SOP Editing & Review</li>
+                            <li>Application Submission</li>
+                            <li>Offer Letter Tracking</li>
+                        </ul>
+                    </details>
+                </div>
+
+                <div class="group bg-white border border-gray-100 rounded-3xl p-8 hover:shadow-float hover:border-path-orange transition relative overflow-hidden">
+                    <div class="w-16 h-16 bg-orange-50 text-path-orange rounded-2xl flex items-center justify-center text-3xl mb-6">
+                        <i class="fa-solid fa-passport"></i>
+                    </div>
+                    <h3 class="text-2xl font-head font-bold text-path-dark mb-4">Visa Processing</h3>
+                    <p class="text-gray-600 text-sm mb-6">Our legal team ensures your file is error-free. We specialize in complex cases and refusals.</p>
+                    
+                    <details class="group/detail">
+                        <summary class="cursor-pointer font-bold text-path-orange text-sm flex items-center gap-2 list-none">
+                            View Scope <i class="fa-solid fa-chevron-down transition group-open/detail:rotate-180"></i>
+                        </summary>
+                        <ul class="mt-4 space-y-2 text-sm text-gray-500 list-disc list-inside">
+                            <li>Visa Application Filing</li>
+                            <li>Sponsor Document Check</li>
+                            <li>Bank Solvency Guidance</li>
+                            <li>Interview Mock Sessions</li>
+                            <li>Health Insurance (IHS/OSHC)</li>
+                        </ul>
+                    </details>
+                </div>
+
+                <div class="group bg-white border border-gray-100 rounded-3xl p-8 hover:shadow-float hover:border-path-teal transition relative overflow-hidden">
+                    <div class="w-16 h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-3xl mb-6">
+                        <i class="fa-solid fa-plane-departure"></i>
+                    </div>
+                    <h3 class="text-2xl font-head font-bold text-path-dark mb-4">Travel & Accommodation</h3>
+                    <p class="text-gray-600 text-sm mb-6">Don't stress about where to stay. We connect you with verified student housing.</p>
+                    
+                    <details class="group/detail">
+                        <summary class="cursor-pointer font-bold text-blue-600 text-sm flex items-center gap-2 list-none">
+                            View Scope <i class="fa-solid fa-chevron-down transition group-open/detail:rotate-180"></i>
+                        </summary>
+                        <ul class="mt-4 space-y-2 text-sm text-gray-500 list-disc list-inside">
+                            <li>Dorm/Flat Booking</li>
+                            <li>Flight Ticket Discounts</li>
+                            <li>Airport Pickup Setup</li>
+                            <li>Currency Exchange</li>
+                            <li>SIM Card on Arrival</li>
+                        </ul>
+                    </details>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-path-dark text-white relative overflow-hidden">
+        <div class="absolute right-0 top-0 w-1/2 h-full bg-[url('https://www.transparenttextures.com/patterns/graphy.png')] opacity-10"></div>
+
+        <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-16 relative z-10">
+            <div>
+                <h2 class="text-3xl md:text-5xl font-head font-bold mb-6">The "Visa Lab" 🔬</h2>
+                <p class="text-gray-400 text-lg mb-8">
+                    The #1 reason for rejection in Bangladesh is incorrect financial documentation. Our dedicated documentation team audits your bank statements before the embassy does.
+                </p>
+                <div class="space-y-6">
+                    <div class="flex gap-4">
+                        <div class="w-10 h-10 bg-path-teal rounded-full flex items-center justify-center font-bold">1</div>
+                        <div>
+                            <h4 class="font-bold text-xl">Financial Audit</h4>
+                            <p class="text-sm text-gray-400">We verify source of funds, tax returns, and asset valuations.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-10 h-10 bg-path-orange rounded-full flex items-center justify-center font-bold">2</div>
+                        <div>
+                            <h4 class="font-bold text-xl">SOP Engineering</h4>
+                            <p class="text-sm text-gray-400">We help you craft a Statement of Purpose that tells a compelling story, not just lists grades.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-10 h-10 bg-white text-path-dark rounded-full flex items-center justify-center font-bold">3</div>
+                        <div>
+                            <h4 class="font-bold text-xl">Mock Interviews</h4>
+                            <p class="text-sm text-gray-400">Simulated embassy interviews with former visa officers to boost confidence.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white/10 backdrop-blur-md rounded-3xl p-8 border border-white/10 flex flex-col justify-center items-center text-center">
+                <i class="fa-solid fa-file-shield text-6xl text-path-teal mb-6"></i>
+                <h3 class="text-2xl font-bold mb-2">Refused Before?</h3>
+                <p class="text-sm text-gray-300 mb-6 max-w-xs">We specialize in overturning refusal cases. Let us analyze your previous application notes.</p>
+                <a href="contact.html" class="px-8 py-3 bg-white text-path-dark font-bold rounded-full hover:bg-path-teal hover:text-white transition">Book Refusal Analysis</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-path-light">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-head font-bold text-center mb-16">Your Pathway to Abroad</h2>
+            
+            <div class="relative border-l-4 border-gray-200 ml-4 md:ml-10 space-y-12">
+                
+                <div class="relative pl-8 md:pl-16">
+                    <div class="absolute -left-[14px] top-0 w-6 h-6 bg-path-teal rounded-full border-4 border-white"></div>
+                    <h4 class="text-xl font-bold text-path-dark">1. Counseling & Profile Assessment</h4>
+                    <p class="text-gray-500 text-sm mt-2">Day 1: We check your eligibility and suggest universities.</p>
+                </div>
+
+                <div class="relative pl-8 md:pl-16">
+                    <div class="absolute -left-[14px] top-0 w-6 h-6 bg-path-orange rounded-full border-4 border-white"></div>
+                    <h4 class="text-xl font-bold text-path-dark">2. Application Submission</h4>
+                    <p class="text-gray-500 text-sm mt-2">Day 3-7: We apply to up to 3 universities simultaneously.</p>
+                </div>
+
+                <div class="relative pl-8 md:pl-16">
+                    <div class="absolute -left-[14px] top-0 w-6 h-6 bg-gray-400 rounded-full border-4 border-white"></div>
+                    <h4 class="text-xl font-bold text-path-dark">3. Offer Letter & CAS/I-20</h4>
+                    <p class="text-gray-500 text-sm mt-2">Week 2-4: You receive unconditional offers. Pay deposit.</p>
+                </div>
+
+                <div class="relative pl-8 md:pl-16">
+                    <div class="absolute -left-[14px] top-0 w-6 h-6 bg-gray-400 rounded-full border-4 border-white"></div>
+                    <h4 class="text-xl font-bold text-path-dark">4. Visa Application</h4>
+                    <p class="text-gray-500 text-sm mt-2">Month 2: File submission to embassy with biometric.</p>
+                </div>
+
+                <div class="relative pl-8 md:pl-16">
+                    <div class="absolute -left-[14px] top-0 w-6 h-6 bg-gray-400 rounded-full border-4 border-white animate-pulse"></div>
+                    <h4 class="text-xl font-bold text-path-dark">5. Fly!</h4>
+                    <p class="text-gray-500 text-sm mt-2">Month 3: Visa received. Pre-departure briefing.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-white border-t border-gray-100">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row gap-12 items-center">
+            <div class="md:w-1/2">
+                <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=800" class="rounded-3xl shadow-lg border-4 border-path-light">
+            </div>
+            <div class="md:w-1/2">
+                <span class="text-path-teal font-bold uppercase tracking-widest text-xs">In-House Coaching</span>
+                <h2 class="text-3xl md:text-4xl font-head font-bold mt-2 mb-6">Master IELTS with Us</h2>
+                <p class="text-gray-600 mb-8">
+                    Don't let English be the barrier. Our British Council certified trainers help you score 7.0+ bands.
+                </p>
+                <ul class="space-y-4 mb-8">
+                    <li class="flex items-center gap-3 font-bold text-path-dark"><i class="fa-solid fa-check text-path-orange"></i> Unlimited Mock Tests</li>
+                    <li class="flex items-center gap-3 font-bold text-path-dark"><i class="fa-solid fa-check text-path-orange"></i> One-to-one Speaking Practice</li>
+                    <li class="flex items-center gap-3 font-bold text-path-dark"><i class="fa-solid fa-check text-path-orange"></i> Free Study Materials</li>
+                </ul>
+                <a href="contact.html" class="px-8 py-3 bg-path-dark text-white font-bold rounded-full hover:bg-black transition">Book Free Mock Test</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-path-light">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-head font-bold">Transparent Service Fees</h2>
+                <div class="mt-6 inline-flex bg-white p-1 rounded-full border border-gray-200">
+                    <button class="switch-btn active px-6 py-2 rounded-full text-sm font-bold transition" onclick="switchPricing('standard')">Standard</button>
+                    <button class="switch-btn px-6 py-2 rounded-full text-sm font-bold text-gray-500 hover:text-path-dark transition" onclick="switchPricing('premium')">Premium</button>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 items-center" id="pricing-standard">
+                <div class="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm text-center">
+                    <h3 class="text-xl font-bold text-path-dark">Admission Only</h3>
+                    <div class="text-4xl font-head font-bold text-path-teal my-4">Free</div>
+                    <p class="text-xs text-gray-400 mb-6">University Partner Funded</p>
+                    <ul class="space-y-3 text-sm text-gray-500 mb-8 text-left pl-4">
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Counseling</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i> University Application</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Offer Letter Support</li>
+                        <li><i class="fa-solid fa-xmark text-red-300 mr-2"></i> Visa Processing</li>
+                        <li><i class="fa-solid fa-xmark text-red-300 mr-2"></i> Bank Solvency Support</li>
+                    </ul>
+                    <a href="contact.html" class="block w-full py-3 border border-path-teal text-path-teal font-bold rounded-xl hover:bg-path-teal hover:text-white transition">Get Started</a>
+                </div>
+
+                <div class="bg-path-dark text-white p-8 rounded-3xl shadow-xl transform scale-105 text-center relative">
+                    <div class="absolute top-0 right-0 bg-path-orange text-xs font-bold px-3 py-1 rounded-bl-xl rounded-tr-xl">POPULAR</div>
+                    <h3 class="text-xl font-bold">Full Package</h3>
+                    <div class="text-4xl font-head font-bold text-path-orange my-4">৳10,000</div>
+                    <p class="text-xs text-gray-400 mb-6">One-time Service Charge</p>
+                    <ul class="space-y-3 text-sm text-gray-300 mb-8 text-left pl-4">
+                        <li><i class="fa-solid fa-check text-path-orange mr-2"></i> Everything in Basic</li>
+                        <li><i class="fa-solid fa-check text-path-orange mr-2"></i> Visa File Preparation</li>
+                        <li><i class="fa-solid fa-check text-path-orange mr-2"></i> SOP Writing & Edit</li>
+                        <li><i class="fa-solid fa-check text-path-orange mr-2"></i> Bank Solvency Guide</li>
+                        <li><i class="fa-solid fa-check text-path-orange mr-2"></i> Pre-departure Briefing</li>
+                    </ul>
+                    <a href="contact.html" class="block w-full py-3 bg-path-orange text-white font-bold rounded-xl hover:bg-orange-600 transition">Choose Plan</a>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm text-center">
+                    <h3 class="text-xl font-bold text-path-dark">VIP Care</h3>
+                    <div class="text-4xl font-head font-bold text-path-teal my-4">৳25,000</div>
+                    <p class="text-xs text-gray-400 mb-6">Dedicated Senior Counselor</p>
+                    <ul class="space-y-3 text-sm text-gray-500 mb-8 text-left pl-4">
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i> All Full Package Features</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Priority Handling</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Accommodation Booking</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Airport Pickup Setup</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Spouse Visa Support</li>
+                    </ul>
+                    <a href="contact.html" class="block w-full py-3 border border-path-teal text-path-teal font-bold rounded-xl hover:bg-path-teal hover:text-white transition">Get VIP</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-path-dark text-white pt-20 pb-10 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="flex items-center gap-2 text-2xl font-head font-bold tracking-tight mb-6">
+                    <i class="fa-solid fa-paper-plane text-path-teal"></i>
+                    <span>PATHWAY<span class="text-path-orange">.</span></span>
+                </a>
+                <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                    Your trusted partner for international education.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-head font-bold text-lg mb-6">Services</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-path-teal transition">Admission</a></li>
+                    <li><a href="#" class="hover:text-path-teal transition">Visa Processing</a></li>
+                    <li><a href="#" class="hover:text-path-teal transition">IELTS Prep</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-head font-bold text-lg mb-6">Quick Links</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="about.html" class="hover:text-path-teal transition">About Us</a></li>
+                    <li><a href="universities.html" class="hover:text-path-teal transition">University List</a></li>
+                    <li><a href="contact.html" class="hover:text-path-teal transition">Contact Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-head font-bold text-lg mb-6">Offices</h4>
+                <ul class="space-y-4 text-sm text-gray-400">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot mt-1 text-path-teal"></i>
+                        <span>House 55, Road 4A,<br>Dhanmondi, Dhaka</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-phone mt-1 text-path-teal"></i>
+                        <span>+880 1700 555 555</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 pt-8 text-center text-xs text-gray-500 uppercase tracking-widest">
+            <p>&copy; 2026 Pathway Global. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Scroll Progress
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("scroll-progress").style.width = scrolled + "%";
+        };
+
+        // 2. Pricing Switcher (Simple Toggle Visualization)
+        function switchPricing(type) {
+            const buttons = document.querySelectorAll('.switch-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active', 'bg-path-dark', 'text-white');
+                btn.classList.add('text-gray-500');
+            });
+            event.target.classList.add('active', 'bg-path-dark', 'text-white');
+            event.target.classList.remove('text-gray-500');
+            
+            // In a real app, this would toggle visibility of different pricing grids.
+            // For now, we just animate the buttons.
+        }
+    </script>
+</body>
+</html>

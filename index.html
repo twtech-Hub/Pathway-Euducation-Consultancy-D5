@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pathway Global | Study Abroad Consultancy BD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700&family=Outfit:wght@300;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        path: {
+                            teal: '#0d9488', // Primary
+                            orange: '#f97316', // Accent
+                            dark: '#0f172a',
+                            light: '#f0f9ff',
+                            gray: '#64748b'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"DM Sans"', 'sans-serif'],
+                        head: ['"Outfit"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'float': '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #0d9488; border-radius: 10px; }
+
+        /* Hero Animation */
+        .hero-slide { transition: opacity 1s ease-in-out; position: absolute; inset: 0; opacity: 0; }
+        .hero-slide.active { opacity: 1; }
+
+        /* Card Hover */
+        .dest-card:hover { transform: translateY(-10px); }
+        .dest-card { transition: transform 0.3s ease; }
+    </style>
+</head>
+<body class="font-sans text-path-dark bg-white antialiased">
+
+    <div class="bg-path-dark text-white text-xs py-2 px-6 hidden md:block">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex gap-6">
+                <span><i class="fa-solid fa-phone mr-2 text-path-orange"></i> +880 1700 555 555</span>
+                <span><i class="fa-solid fa-envelope mr-2 text-path-orange"></i> apply@pathwayglobal.bd</span>
+            </div>
+            <div class="flex gap-4 font-bold">
+                <a href="#" class="hover:text-path-orange transition">IELTS Mock Test</a>
+                <span>|</span>
+                <a href="#" class="hover:text-path-orange transition">Scholarship Check</a>
+            </div>
+        </div>
+    </div>
+
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 text-2xl font-head font-bold tracking-tight">
+                <i class="fa-solid fa-paper-plane text-path-teal"></i>
+                <span>PATHWAY<span class="text-path-orange">.</span></span>
+            </a>
+
+            <ul class="hidden lg:flex items-center gap-8 text-sm font-bold text-gray-600">
+                <li><a href="index.html" class="text-path-teal">Home</a></li>
+                <li class="group relative cursor-pointer">
+                    <span class="hover:text-path-teal transition flex items-center gap-1">Destinations <i class="fa-solid fa-chevron-down text-xs"></i></span>
+                    <div class="absolute top-full left-0 w-48 bg-white shadow-float rounded-xl p-4 hidden group-hover:block border-t-4 border-path-teal">
+                        <a href="destinations.html" class="block py-2 hover:text-path-teal border-b border-gray-100">Study in UK</a>
+                        <a href="destinations.html" class="block py-2 hover:text-path-teal border-b border-gray-100">Study in USA</a>
+                        <a href="destinations.html" class="block py-2 hover:text-path-teal border-b border-gray-100">Study in Canada</a>
+                        <a href="destinations.html" class="block py-2 hover:text-path-teal">Study in Australia</a>
+                    </div>
+                </li>
+                <li><a href="universities.html" class="hover:text-path-teal transition">Universities</a></li>
+                <li><a href="services.html" class="hover:text-path-teal transition">Services</a></li>
+                <li><a href="events.html" class="hover:text-path-teal transition">Events</a></li>
+                <li><a href="stories.html" class="hover:text-path-teal transition">Success Stories</a></li>
+            </ul>
+
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="hidden md:inline-flex items-center justify-center px-6 py-2.5 bg-path-orange text-white text-sm font-bold rounded-full hover:bg-orange-600 transition shadow-lg shadow-orange-100">
+                    Free Assessment
+                </a>
+                <button class="lg:hidden text-2xl text-path-teal"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative h-[600px] md:h-[700px] flex items-center justify-center overflow-hidden">
+        <div class="hero-slide active bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=1600');">
+            <div class="absolute inset-0 bg-gradient-to-r from-path-dark/80 to-path-dark/30"></div>
+        </div>
+        <div class="hero-slide bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1520939817895-060bdaf4de1e?q=80&w=1600');">
+            <div class="absolute inset-0 bg-gradient-to-r from-path-dark/80 to-path-dark/30"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto text-white">
+            <span class="bg-white/20 backdrop-blur-md px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest border border-white/30 mb-6 inline-block"> Trusted by 5000+ Students</span>
+            <h1 class="text-5xl md:text-7xl font-head font-extrabold mb-6 leading-tight">
+                From Bangladesh <br> to the <span class="text-path-orange">World.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl mx-auto">
+                Expert guidance for UK, USA, Canada & Australia. We handle your application, visa, and accommodation so you can focus on your dreams.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="universities.html" class="px-8 py-4 bg-path-teal text-white font-bold rounded-full hover:bg-teal-700 transition shadow-lg">Find University</a>
+                <a href="contact.html" class="px-8 py-4 bg-white text-path-dark font-bold rounded-full hover:bg-gray-100 transition">Book Counseling</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="relative z-20 -mt-16 px-6">
+        <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-float p-6 md:p-8 border border-gray-100">
+            <h3 class="text-xl font-head font-bold text-path-dark mb-6 flex items-center gap-2">
+                <i class="fa-solid fa-magnifying-glass text-path-orange"></i> Search Your Future
+            </h3>
+            <form class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="relative">
+                    <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Destination</label>
+                    <select class="w-full p-3 bg-path-light rounded-xl font-bold text-path-dark outline-none border border-transparent focus:border-path-teal">
+                        <option>Any Country</option>
+                        <option>United Kingdom</option>
+                        <option>USA</option>
+                        <option>Canada</option>
+                        <option>Australia</option>
+                    </select>
+                </div>
+                <div class="relative">
+                    <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Level</label>
+                    <select class="w-full p-3 bg-path-light rounded-xl font-bold text-path-dark outline-none border border-transparent focus:border-path-teal">
+                        <option>Masters (Postgrad)</option>
+                        <option>Bachelors (Undergrad)</option>
+                        <option>PhD / Research</option>
+                        <option>Foundation</option>
+                    </select>
+                </div>
+                <div class="relative">
+                    <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Intake</label>
+                    <select class="w-full p-3 bg-path-light rounded-xl font-bold text-path-dark outline-none border border-transparent focus:border-path-teal">
+                        <option>Sep/Oct 2026</option>
+                        <option>Jan/Feb 2027</option>
+                        <option>May/Jun 2027</option>
+                    </select>
+                </div>
+                <div class="flex items-end">
+                    <button class="w-full p-3 bg-path-dark text-white rounded-xl font-bold hover:bg-black transition h-[50px]">
+                        Check Eligibility
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-path-teal font-bold uppercase tracking-widest text-xs">Choose Your Path</span>
+                <h2 class="text-4xl font-head font-bold mt-2">Popular Destinations</h2>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-6">
+                <a href="destinations.html" class="dest-card group relative h-96 rounded-2xl overflow-hidden cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-6">
+                        <h3 class="text-white text-2xl font-head font-bold">United Kingdom</h3>
+                        <p class="text-gray-300 text-sm mt-2 opacity-0 group-hover:opacity-100 transition transform translate-y-4 group-hover:translate-y-0">With/Without IELTS options available. 2 Year PSW.</p>
+                    </div>
+                </a>
+
+                <a href="destinations.html" class="dest-card group relative h-96 rounded-2xl overflow-hidden cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-6">
+                        <h3 class="text-white text-2xl font-head font-bold">USA</h3>
+                        <p class="text-gray-300 text-sm mt-2 opacity-0 group-hover:opacity-100 transition transform translate-y-4 group-hover:translate-y-0">High scholarship opportunities. STEM OPT available.</p>
+                    </div>
+                </a>
+
+                <a href="destinations.html" class="dest-card group relative h-96 rounded-2xl overflow-hidden cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1503614472-8c93d56e92ce?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-6">
+                        <h3 class="text-white text-2xl font-head font-bold">Canada</h3>
+                        <p class="text-gray-300 text-sm mt-2 opacity-0 group-hover:opacity-100 transition transform translate-y-4 group-hover:translate-y-0">PR Pathway. High quality of life.</p>
+                    </div>
+                </a>
+
+                <a href="destinations.html" class="dest-card group relative h-96 rounded-2xl overflow-hidden cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?q=80&w=600" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-6">
+                        <h3 class="text-white text-2xl font-head font-bold">Australia</h3>
+                        <p class="text-gray-300 text-sm mt-2 opacity-0 group-hover:opacity-100 transition transform translate-y-4 group-hover:translate-y-0">Work while studying. Regional area benefits.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-path-light">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+                <span class="text-path-teal font-bold uppercase tracking-widest text-xs">Why Choose Us</span>
+                <h2 class="text-4xl font-head font-bold mt-2 mb-6 text-path-dark">We Don't Just Process Files.<br>We Build Careers.</h2>
+                <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+                    Based in Dhaka (Dhanmondi & Gulshan), Pathway Global has helped thousands of students secure admission. We are official partners with 200+ universities.
+                </p>
+                
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm">
+                        <p class="text-4xl font-bold text-path-teal counter" data-target="98">0</p>
+                        <p class="text-sm font-bold text-gray-500 uppercase mt-1">% Visa Success</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm">
+                        <p class="text-4xl font-bold text-path-orange counter" data-target="5000">0</p>
+                        <p class="text-sm font-bold text-gray-500 uppercase mt-1">+ Students Placed</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm">
+                        <p class="text-4xl font-bold text-path-teal counter" data-target="12">0</p>
+                        <p class="text-sm font-bold text-gray-500 uppercase mt-1">Years Experience</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm">
+                        <p class="text-4xl font-bold text-path-orange counter" data-target="25">0</p>
+                        <p class="text-sm font-bold text-gray-500 uppercase mt-1">Countries</p>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="absolute -top-10 -right-10 w-32 h-32 bg-path-orange rounded-full opacity-20 blur-2xl"></div>
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800" class="rounded-3xl shadow-float relative z-10 border-8 border-white">
+                
+                <div class="absolute -bottom-10 -left-10 bg-white p-6 rounded-2xl shadow-lg z-20 max-w-xs border border-gray-100 hidden md:block">
+                    <div class="flex items-center gap-3 mb-2">
+                        <i class="fa-solid fa-passport text-3xl text-path-teal"></i>
+                        <div>
+                            <p class="font-bold text-path-dark">Visa Approved!</p>
+                            <p class="text-xs text-gray-500">Just now: Rafiq (UK)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-head font-bold">End-to-End Support</h2>
+                <p class="text-gray-500 mt-2">From the first counseling session to your flight.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-8 rounded-3xl bg-white border border-gray-100 hover:border-path-teal hover:shadow-float transition group text-center">
+                    <div class="w-16 h-16 bg-teal-50 text-path-teal rounded-full flex items-center justify-center text-2xl mx-auto mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Free Counseling</h3>
+                    <p class="text-gray-500 text-sm mb-6">Expert counselors analyze your profile (CGPA, Budget) to find the best fit.</p>
+                    <a href="services.html" class="text-path-teal font-bold text-sm">Read More -></a>
+                </div>
+
+                <div class="p-8 rounded-3xl bg-white border border-gray-100 hover:border-path-orange hover:shadow-float transition group text-center">
+                    <div class="w-16 h-16 bg-orange-50 text-path-orange rounded-full flex items-center justify-center text-2xl mx-auto mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-file-contract"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Visa Processing</h3>
+                    <p class="text-gray-500 text-sm mb-6">98% Success rate. We handle file preparation, SOP writing, and bank sponsorship guidance.</p>
+                    <a href="services.html" class="text-path-orange font-bold text-sm">Read More -></a>
+                </div>
+
+                <div class="p-8 rounded-3xl bg-white border border-gray-100 hover:border-path-teal hover:shadow-float transition group text-center">
+                    <div class="w-16 h-16 bg-teal-50 text-path-teal rounded-full flex items-center justify-center text-2xl mx-auto mb-6 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">IELTS Prep</h3>
+                    <p class="text-gray-500 text-sm mb-6">In-house IELTS classes with mock tests. We also help with Duolingo and OIETC.</p>
+                    <a href="services.html" class="text-path-teal font-bold text-sm">Read More -></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 bg-path-light border-y border-gray-200 overflow-hidden">
+        <p class="text-center text-xs font-bold text-gray-400 uppercase tracking-widest mb-8">Official Partners With 200+ Universities</p>
+        <div class="flex space-x-12 animate-marquee whitespace-nowrap opacity-60 grayscale hover:grayscale-0 transition duration-500">
+            <span class="text-2xl font-head font-bold text-gray-700">COVENTRY UNIVERSITY</span>
+            <span class="text-2xl font-head font-bold text-gray-700">UNIVERSITY OF PORTSMOUTH</span>
+            <span class="text-2xl font-head font-bold text-gray-700">ULSTER UNIVERSITY</span>
+            <span class="text-2xl font-head font-bold text-gray-700">UWE BRISTOL</span>
+            <span class="text-2xl font-head font-bold text-gray-700">GREENWICH</span>
+            <span class="text-2xl font-head font-bold text-gray-700">DE MONTFORT</span>
+            <span class="text-2xl font-head font-bold text-gray-700">COVENTRY UNIVERSITY</span>
+            <span class="text-2xl font-head font-bold text-gray-700">UNIVERSITY OF PORTSMOUTH</span>
+            <span class="text-2xl font-head font-bold text-gray-700">ULSTER UNIVERSITY</span>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-path-dark text-white text-center">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-3xl font-head font-bold mb-4">Check Your Visa Probability</h2>
+            <p class="text-gray-400 mb-10">Use our AI-driven estimator to see your chances.</p>
+            
+            <div class="bg-white/10 backdrop-blur-md p-8 rounded-3xl border border-white/10">
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <select class="bg-path-dark border border-gray-600 rounded-lg p-3 text-white focus:border-path-teal outline-none">
+                        <option>CGPA 3.5+</option>
+                        <option>CGPA 3.0 - 3.4</option>
+                        <option>CGPA 2.5 - 2.9</option>
+                    </select>
+                    <select class="bg-path-dark border border-gray-600 rounded-lg p-3 text-white focus:border-path-teal outline-none">
+                        <option>IELTS 6.5+</option>
+                        <option>IELTS 6.0</option>
+                        <option>IELTS 5.5 / MOI</option>
+                    </select>
+                    <select class="bg-path-dark border border-gray-600 rounded-lg p-3 text-white focus:border-path-teal outline-none">
+                        <option>No Study Gap</option>
+                        <option>1-2 Years Gap</option>
+                        <option>3+ Years Gap</option>
+                    </select>
+                </div>
+                <button onclick="calculateChance()" class="w-full py-4 bg-path-orange rounded-xl font-bold hover:bg-orange-600 transition shadow-lg shadow-orange-900/50">Calculate Now</button>
+                
+                <div id="result-box" class="mt-8 hidden">
+                    <p class="text-sm uppercase tracking-widest text-gray-400">Estimated Success Rate</p>
+                    <div class="text-6xl font-head font-bold text-path-teal mt-2">92%</div>
+                    <p class="text-xs text-gray-400 mt-2">*Based on historical data. Not a guarantee.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-end mb-12">
+            <div>
+                <span class="text-path-orange font-bold uppercase tracking-widest text-xs">Join Us</span>
+                <h2 class="text-4xl font-head font-bold mt-2">Upcoming Events</h2>
+            </div>
+            <a href="events.html" class="text-path-teal font-bold hover:underline">View All Events -></a>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="flex gap-6 items-center p-6 bg-path-light rounded-2xl hover:shadow-md transition">
+                <div class="bg-white p-4 rounded-xl text-center shadow-sm min-w-[80px]">
+                    <span class="block text-3xl font-bold text-path-teal">15</span>
+                    <span class="text-xs font-bold text-gray-500 uppercase">Feb</span>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold text-path-dark mb-1">UK Education Fair 2026</h4>
+                    <p class="text-sm text-gray-500 mb-3"><i class="fa-solid fa-location-dot mr-1"></i> Westin Dhaka</p>
+                    <a href="events.html" class="text-xs font-bold bg-path-dark text-white px-3 py-1 rounded hover:bg-path-teal transition">Register Free</a>
+                </div>
+            </div>
+            <div class="flex gap-6 items-center p-6 bg-path-light rounded-2xl hover:shadow-md transition">
+                <div class="bg-white p-4 rounded-xl text-center shadow-sm min-w-[80px]">
+                    <span class="block text-3xl font-bold text-path-orange">22</span>
+                    <span class="text-xs font-bold text-gray-500 uppercase">Feb</span>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold text-path-dark mb-1">IELTS Masterclass</h4>
+                    <p class="text-sm text-gray-500 mb-3"><i class="fa-solid fa-location-dot mr-1"></i> Dhanmondi Office</p>
+                    <a href="events.html" class="text-xs font-bold bg-path-dark text-white px-3 py-1 rounded hover:bg-path-teal transition">Register Free</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-white border-t border-gray-100">
+        <div class="max-w-4xl mx-auto bg-gradient-to-r from-path-teal to-teal-600 rounded-3xl p-10 md:p-16 text-center text-white shadow-2xl relative overflow-hidden">
+            <div class="relative z-10">
+                <h2 class="text-3xl md:text-5xl font-head font-bold mb-6">Don't guess your future.</h2>
+                <p class="text-teal-100 text-lg mb-8">Get a free profile assessment from our senior counselors within 24 hours.</p>
+                <a href="contact.html" class="inline-block px-10 py-4 bg-white text-path-teal font-bold rounded-full hover:bg-path-orange hover:text-white transition shadow-lg">Start Assessment</a>
+            </div>
+            <div class="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/world-map.png')] opacity-20"></div>
+        </div>
+    </section>
+
+    <footer class="bg-path-dark text-white pt-20 pb-10 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="flex items-center gap-2 text-2xl font-head font-bold tracking-tight mb-6">
+                    <i class="fa-solid fa-paper-plane text-path-teal"></i>
+                    <span>PATHWAY<span class="text-path-orange">.</span></span>
+                </a>
+                <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                    Your trusted partner for international education. We make studying abroad simple, transparent, and successful.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 bg-white/10 flex items-center justify-center rounded-full hover:bg-path-teal transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 bg-white/10 flex items-center justify-center rounded-full hover:bg-path-teal transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 bg-white/10 flex items-center justify-center rounded-full hover:bg-path-teal transition"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="font-head font-bold text-lg mb-6">Destinations</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-path-teal transition">Study in UK</a></li>
+                    <li><a href="#" class="hover:text-path-teal transition">Study in USA</a></li>
+                    <li><a href="#" class="hover:text-path-teal transition">Study in Canada</a></li>
+                    <li><a href="#" class="hover:text-path-teal transition">Study in Europe</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-head font-bold text-lg mb-6">Quick Links</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="about.html" class="hover:text-path-teal transition">About Us</a></li>
+                    <li><a href="services.html" class="hover:text-path-teal transition">Our Services</a></li>
+                    <li><a href="universities.html" class="hover:text-path-teal transition">University List</a></li>
+                    <li><a href="contact.html" class="hover:text-path-teal transition">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-head font-bold text-lg mb-6">Offices</h4>
+                <ul class="space-y-4 text-sm text-gray-400">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot mt-1 text-path-teal"></i>
+                        <span>House 55, Road 4A,<br>Dhanmondi, Dhaka</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot mt-1 text-path-teal"></i>
+                        <span>Level 4, Gulshan Avenue,<br>Gulshan 1, Dhaka</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-phone mt-1 text-path-teal"></i>
+                        <span>+880 1700 555 555</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 pt-8 text-center text-xs text-gray-500 uppercase tracking-widest">
+            <p>&copy; 2026 Pathway Global. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Hero Slider
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        
+        setInterval(() => {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }, 5000); // Change every 5 seconds
+
+        // 2. Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    const target = +entry.target.getAttribute('data-target');
+                    const updateCount = () => {
+                        const current = +entry.target.innerText;
+                        const inc = Math.ceil(target / 100);
+                        if(current < target) {
+                            entry.target.innerText = current + inc;
+                            setTimeout(updateCount, 20);
+                        } else {
+                            entry.target.innerText = target + "+";
+                        }
+                    };
+                    updateCount();
+                    observer.unobserve(entry.target);
+                }
+            });
+        });
+        counters.forEach(c => observer.observe(c));
+
+        // 3. Calculator
+        function calculateChance() {
+            const resultBox = document.getElementById('result-box');
+            resultBox.classList.remove('hidden');
+            // Simulate calculation with random high number
+            const chance = Math.floor(Math.random() * (98 - 85 + 1) + 85); 
+            resultBox.querySelector('div').innerText = chance + "%";
+        }
+    </script>
+</body>
+</html>

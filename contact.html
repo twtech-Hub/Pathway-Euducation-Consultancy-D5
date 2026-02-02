@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Assessment | Pathway Global</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700&family=Outfit:wght@300;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        path: {
+                            teal: '#0d9488',
+                            orange: '#f97316',
+                            dark: '#0f172a',
+                            light: '#f0f9ff',
+                            gray: '#64748b'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"DM Sans"', 'sans-serif'],
+                        head: ['"Outfit"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'float': '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Step Transition */
+        .form-step { display: none; animation: slideIn 0.4s ease-out; }
+        .form-step.active { display: block; }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+        
+        /* Progress Bar */
+        .progress-bar { transition: width 0.4s ease; }
+    </style>
+</head>
+<body class="font-sans text-path-dark bg-white antialiased">
+
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 text-2xl font-head font-bold tracking-tight">
+                <i class="fa-solid fa-paper-plane text-path-teal"></i>
+                <span>PATHWAY<span class="text-path-orange">.</span></span>
+            </a>
+            <ul class="hidden lg:flex items-center gap-8 text-sm font-bold text-gray-600">
+                <li><a href="index.html" class="hover:text-path-teal transition">Home</a></li>
+                <li><a href="destinations.html" class="hover:text-path-teal transition">Destinations</a></li>
+                <li><a href="universities.html" class="hover:text-path-teal transition">Universities</a></li>
+                <li><a href="services.html" class="hover:text-path-teal transition">Services</a></li>
+                <li><a href="events.html" class="hover:text-path-teal transition">Events</a></li>
+                <li><a href="stories.html" class="hover:text-path-teal transition">Stories</a></li>
+            </ul>
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="inline-flex items-center justify-center px-6 py-2.5 bg-path-orange text-white text-sm font-bold rounded-full hover:bg-orange-600 transition shadow-lg shadow-orange-100">
+                    Free Assessment
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative py-20 px-6 bg-path-light text-center">
+        <div class="max-w-3xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-head font-extrabold text-path-dark mb-6">Let's Build Your Profile.</h1>
+            <p class="text-gray-500 text-lg mb-8">
+                Fill out this quick assessment. Our AI + Expert Counselors will analyze your profile and suggest the best universities within 24 hours.
+            </p>
+        </div>
+    </header>
+
+    <section class="py-12 px-6 bg-white -mt-10 relative z-10">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12">
+            
+            <div class="lg:col-span-4 space-y-8">
+                
+                <div class="bg-white p-8 rounded-3xl shadow-float border border-gray-100">
+                    <h3 class="text-xl font-bold font-head mb-6">Contact Details</h3>
+                    
+                    <div class="flex gap-4 mb-6">
+                        <div class="w-10 h-10 bg-teal-50 text-path-teal rounded-full flex items-center justify-center shrink-0"><i class="fa-solid fa-phone"></i></div>
+                        <div>
+                            <p class="text-xs text-gray-400 uppercase font-bold">Call Us</p>
+                            <a href="tel:+8801700555555" class="font-bold text-path-dark hover:text-path-teal">+880 1700 555 555</a>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4 mb-6">
+                        <div class="w-10 h-10 bg-orange-50 text-path-orange rounded-full flex items-center justify-center shrink-0"><i class="fa-brands fa-whatsapp"></i></div>
+                        <div>
+                            <p class="text-xs text-gray-400 uppercase font-bold">WhatsApp</p>
+                            <a href="https://wa.me/8801700555555" class="font-bold text-path-dark hover:text-path-orange">+880 1700 555 555</a>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div class="w-10 h-10 bg-teal-50 text-path-teal rounded-full flex items-center justify-center shrink-0"><i class="fa-solid fa-envelope"></i></div>
+                        <div>
+                            <p class="text-xs text-gray-400 uppercase font-bold">Email</p>
+                            <a href="mailto:apply@pathwayglobal.bd" class="font-bold text-path-dark hover:text-path-teal">apply@pathwayglobal.bd</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-3xl overflow-hidden shadow-sm border border-gray-100 h-64 relative group">
+                    <iframe src="https://googleusercontent.com/maps_content/0" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" class="grayscale group-hover:grayscale-0 transition duration-500"></iframe>
+                    <div class="absolute bottom-4 left-4 bg-white px-4 py-2 rounded-lg text-xs font-bold shadow-md">
+                        📍 Dhanmondi 4A
+                    </div>
+                </div>
+
+                <div class="bg-path-dark text-white p-8 rounded-3xl">
+                    <h4 class="font-bold mb-4 flex items-center gap-2"><i class="fa-solid fa-clock text-path-orange"></i> Office Hours</h4>
+                    <ul class="text-sm space-y-2 text-gray-300">
+                        <li class="flex justify-between"><span>Sunday - Thursday</span> <span>10:00 AM - 7:00 PM</span></li>
+                        <li class="flex justify-between"><span>Saturday</span> <span>11:00 AM - 5:00 PM</span></li>
+                        <li class="flex justify-between text-path-orange"><span>Friday</span> <span>Closed</span></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="lg:col-span-8">
+                <div class="bg-white rounded-3xl shadow-float border border-gray-100 overflow-hidden relative">
+                    
+                    <div class="h-2 bg-gray-100 w-full">
+                        <div class="h-full bg-path-teal w-[33%] progress-bar" id="progressBar"></div>
+                    </div>
+
+                    <form id="assessmentForm" class="p-8 md:p-12">
+                        
+                        <div class="form-step active" id="step1">
+                            <span class="text-path-teal font-bold uppercase tracking-widest text-xs mb-2 block">Step 1 of 3</span>
+                            <h3 class="text-2xl font-head font-bold text-path-dark mb-8">Who are you?</h3>
+                            
+                            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Full Name</label>
+                                    <input type="text" required placeholder="As per Passport" class="w-full p-4 bg-path-light rounded-xl font-bold text-path-dark outline-none border border-transparent focus:border-path-teal transition">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Phone Number</label>
+                                    <input type="tel" required placeholder="017XXXXXXXX" class="w-full p-4 bg-path-light rounded-xl font-bold text-path-dark outline-none border border-transparent focus:border-path-teal transition">
+                                </div>
+                            </div>
+                            <div class="mb-8">
+                                <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Email Address</label>
+                                <input type="email" required placeholder="you@example.com" class="w-full p-4 bg-path-light rounded-xl font-bold text-path-dark outline-none border border-transparent focus:border-path-teal transition">
+                            </div>
+
+                            <div class="flex justify-end">
+                                <button type="button" onclick="nextStep(2)" class="px-8 py-3 bg-path-teal text-white font-bold rounded-full hover:bg-teal-700 transition flex items-center gap-2">
+                                    Next Step <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-step" id="step2">
+                            <span class="text-path-teal font-bold uppercase tracking-widest text-xs mb-2 block">Step 2 of 3</span>
+                            <h3 class="text-2xl font-head font-bold text-path-dark mb-8">Academic Profile</h3>
+                            
+                            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Latest Qualification</label>
+                                    <select class="w-full p-4 bg-path-light rounded-xl font-bold text-path-dark outline-none border border-transparent focus:border-path-teal transition">
+                                        <option>HSC / A-Levels</option>
+                                        <option>Bachelor's Degree</option>
+                                        <option>Master's Degree</option>
+                                        <option>Diploma</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-500 uppercase mb-2">CGPA / Result</label>
+                                    <input type="text" placeholder="e.g. 3.5 or 4.0" class="w-full p-4 bg-path-light rounded-xl font-bold text-path-dark outline-none border border-transparent focus:border-path-teal transition">
+                                </div>
+                            </div>
+
+                            <div class="mb-8">
+                                <label class="block text-xs font-bold text-gray-500 uppercase mb-2">IELTS Status</label>
+                                <div class="grid grid-cols-3 gap-4">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="ielts" class="peer sr-only" checked onchange="toggleCoaching(false)">
+                                        <div class="p-3 border-2 border-gray-100 rounded-xl text-center font-bold text-sm peer-checked:border-path-teal peer-checked:text-path-teal transition hover:bg-gray-50">
+                                            Taken
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="ielts" class="peer sr-only" onchange="toggleCoaching(false)">
+                                        <div class="p-3 border-2 border-gray-100 rounded-xl text-center font-bold text-sm peer-checked:border-path-teal peer-checked:text-path-teal transition hover:bg-gray-50">
+                                            Booked
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="ielts" class="peer sr-only" onchange="toggleCoaching(true)">
+                                        <div class="p-3 border-2 border-gray-100 rounded-xl text-center font-bold text-sm peer-checked:border-path-teal peer-checked:text-path-teal transition hover:bg-gray-50">
+                                            Not Taken
+                                        </div>
+                                    </label>
+                                </div>
+                                
+                                <div id="coaching-field" class="hidden mt-4 bg-orange-50 p-4 rounded-xl border border-orange-100">
+                                    <label class="flex items-center gap-2 font-bold text-path-dark text-sm cursor-pointer">
+                                        <input type="checkbox" class="w-4 h-4 text-path-orange rounded">
+                                        I am interested in IELTS Coaching
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-between">
+                                <button type="button" onclick="prevStep(1)" class="px-8 py-3 text-gray-500 font-bold hover:text-path-dark transition">Back</button>
+                                <button type="button" onclick="nextStep(3)" class="px-8 py-3 bg-path-teal text-white font-bold rounded-full hover:bg-teal-700 transition flex items-center gap-2">
+                                    Next Step <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-step" id="step3">
+                            <span class="text-path-teal font-bold uppercase tracking-widest text-xs mb-2 block">Step 3 of 3</span>
+                            <h3 class="text-2xl font-head font-bold text-path-dark mb-8">Preferences</h3>
+                            
+                            <div class="mb-6">
+                                <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Desired Country</label>
+                                <div class="flex flex-wrap gap-3">
+                                    <label class="cursor-pointer">
+                                        <input type="checkbox" class="peer sr-only">
+                                        <div class="px-4 py-2 border border-gray-200 rounded-full font-bold text-sm text-gray-600 peer-checked:bg-path-dark peer-checked:text-white peer-checked:border-path-dark transition">UK</div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="checkbox" class="peer sr-only">
+                                        <div class="px-4 py-2 border border-gray-200 rounded-full font-bold text-sm text-gray-600 peer-checked:bg-path-dark peer-checked:text-white peer-checked:border-path-dark transition">USA</div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="checkbox" class="peer sr-only">
+                                        <div class="px-4 py-2 border border-gray-200 rounded-full font-bold text-sm text-gray-600 peer-checked:bg-path-dark peer-checked:text-white peer-checked:border-path-dark transition">Canada</div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="checkbox" class="peer sr-only">
+                                        <div class="px-4 py-2 border border-gray-200 rounded-full font-bold text-sm text-gray-600 peer-checked:bg-path-dark peer-checked:text-white peer-checked:border-path-dark transition">Australia</div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="mb-8">
+                                <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Any Comments / Questions?</label>
+                                <textarea rows="3" class="w-full p-4 bg-path-light rounded-xl font-bold text-path-dark outline-none border border-transparent focus:border-path-teal transition"></textarea>
+                            </div>
+
+                            <div class="flex justify-between items-center">
+                                <button type="button" onclick="prevStep(2)" class="px-8 py-3 text-gray-500 font-bold hover:text-path-dark transition">Back</button>
+                                <button type="button" onclick="submitForm()" class="px-8 py-3 bg-path-orange text-white font-bold rounded-full hover:bg-orange-600 transition shadow-lg">
+                                    Submit Profile
+                                </button>
+                            </div>
+                        </div>
+
+                    </form>
+
+                    <div id="success-msg" class="hidden absolute inset-0 bg-white z-20 flex flex-col items-center justify-center text-center p-12">
+                        <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center text-4xl text-green-600 mb-6">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <h3 class="text-3xl font-head font-bold text-path-dark mb-2">Profile Received!</h3>
+                        <p class="text-gray-500 mb-8">Our counselors are analyzing your data. You will receive a call within 24 hours.</p>
+                        <a href="index.html" class="px-8 py-3 border border-gray-200 text-gray-600 font-bold rounded-full hover:bg-path-light transition">Back to Home</a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-path-light">
+        <div class="max-w-3xl mx-auto space-y-4">
+            <h2 class="text-3xl font-head font-bold text-center mb-12">Before You Apply</h2>
+            <details class="group bg-white p-6 rounded-2xl border border-gray-100 cursor-pointer open:border-path-teal open:shadow-md transition">
+                <summary class="flex justify-between items-center font-bold text-path-dark">
+                    Is the assessment really free?
+                    <i class="fa-solid fa-chevron-down text-sm text-gray-400 group-open:rotate-180 transition"></i>
+                </summary>
+                <p class="text-sm text-gray-600 mt-4 leading-relaxed">Yes. We do not charge anything for profile evaluation, university shortlisting, or counseling.</p>
+            </details>
+            <details class="group bg-white p-6 rounded-2xl border border-gray-100 cursor-pointer open:border-path-teal open:shadow-md transition">
+                <summary class="flex justify-between items-center font-bold text-path-dark">
+                    Do I need to visit the office?
+                    <i class="fa-solid fa-chevron-down text-sm text-gray-400 group-open:rotate-180 transition"></i>
+                </summary>
+                <p class="text-sm text-gray-600 mt-4 leading-relaxed">Not necessarily. We can process your entire file online via email and WhatsApp. However, visiting us helps in building a better strategy.</p>
+            </details>
+        </div>
+    </section>
+
+    <footer class="bg-path-dark text-white pt-20 pb-10 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="flex items-center gap-2 text-2xl font-head font-bold tracking-tight mb-6">
+                    <i class="fa-solid fa-paper-plane text-path-teal"></i>
+                    <span>PATHWAY<span class="text-path-orange">.</span></span>
+                </a>
+                <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                    Your trusted partner for international education.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-head font-bold text-lg mb-6">Destinations</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-path-teal transition">Study in UK</a></li>
+                    <li><a href="#" class="hover:text-path-teal transition">Study in USA</a></li>
+                    <li><a href="#" class="hover:text-path-teal transition">Study in Canada</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-head font-bold text-lg mb-6">Quick Links</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="about.html" class="hover:text-path-teal transition">About Us</a></li>
+                    <li><a href="services.html" class="hover:text-path-teal transition">Our Services</a></li>
+                    <li><a href="contact.html" class="hover:text-path-teal transition">Contact Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-head font-bold text-lg mb-6">Offices</h4>
+                <ul class="space-y-4 text-sm text-gray-400">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot mt-1 text-path-teal"></i>
+                        <span>House 55, Road 4A,<br>Dhanmondi, Dhaka</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-phone mt-1 text-path-teal"></i>
+                        <span>+880 1700 555 555</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 pt-8 text-center text-xs text-gray-500 uppercase tracking-widest">
+            <p>&copy; 2026 Pathway Global. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Wizard Logic
+        function nextStep(step) {
+            // Hide all
+            document.querySelectorAll('.form-step').forEach(el => el.classList.remove('active'));
+            // Show current
+            document.getElementById('step' + step).classList.add('active');
+            
+            // Update Bar
+            const bar = document.getElementById('progressBar');
+            if (step === 1) bar.style.width = '33%';
+            if (step === 2) bar.style.width = '66%';
+            if (step === 3) bar.style.width = '100%';
+        }
+
+        function prevStep(step) {
+            nextStep(step); // Reuse same logic
+        }
+
+        // 2. Conditional Field
+        function toggleCoaching(show) {
+            const field = document.getElementById('coaching-field');
+            if(show) {
+                field.classList.remove('hidden');
+            } else {
+                field.classList.add('hidden');
+            }
+        }
+
+        // 3. Submit Simulation
+        function submitForm() {
+            const btn = document.querySelector('#step3 button[onclick="submitForm()"]');
+            btn.innerText = "Submitting...";
+            
+            setTimeout(() => {
+                document.getElementById('assessmentForm').classList.add('hidden');
+                document.getElementById('success-msg').classList.remove('hidden');
+                document.getElementById('success-msg').classList.add('flex');
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
